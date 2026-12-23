@@ -807,9 +807,15 @@ body.pg>section.band.pg-on{display:flex!important}
 .pgback:before{content:"←";font-size:14px;letter-spacing:0}
 body:not(.pg) .pgback{display:none}
 .drw nav a.cur{color:var(--gold2)}
+
+/* header only at top, scrolls away */
+header,header.solid{position:absolute!important;top:0;left:0;right:0}
+#sp{display:none}
+.iosbar{position:fixed;top:0;left:0;right:0;height:1px;background:#0B0A09;z-index:61;pointer-events:none}
+footer{padding-bottom:110px}
 </style>
 </head>
-<body><script>
+<body><div class="iosbar" aria-hidden="true"></div><script>
 (function(){const F=['1618221195710-dd6b41faaea6','1600210491892-03d54c0aaf87','1616594039964-ae9021a400a0','1598928506311-c55ded91a20c'];
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!/unsplash/.test(i.src))return;const n=+(i.dataset.fb||0);if(n>=F.length)return;i.dataset.fb=n+1;i.src='https://images.unsplash.com/photo-'+F[(n+(i.alt||'').length)%F.length]+'?auto=format&fit=crop&w=1800&q=82'},true)})();
 </script>
@@ -1754,7 +1760,7 @@ $$('.msgs,.pop,.drw nav,.chat,.cc,.gch').forEach(e=>e.setAttribute('data-lenis-p
 const s=d.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js';
 s.onload=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||!window.Lenis)return;
  d.documentElement.style.scrollBehavior='auto';
- const l=new Lenis({lerp:.085,wheelMultiplier:.95,anchors:{offset:-80}});window.__lenis=l;
+ const l=new Lenis({lerp:.085,wheelMultiplier:.95,anchors:{offset:0}});window.__lenis=l;
  const r=t=>{l.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r);
  /* keep any existing new chat messages scroll working */
  new MutationObserver(()=>$$('.msgs').forEach(e=>e.setAttribute('data-lenis-prevent',''))).observe(d.body,{childList:true,subtree:true})};
