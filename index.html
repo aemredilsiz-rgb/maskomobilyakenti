@@ -823,6 +823,9 @@ body.pg>section.pg-on{padding-top:calc(var(--hh,110px) + 48px)!important}
 .pgmenu:hover{color:var(--gold)}
 .pgmenu svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
 body:not(.pg) .pgnav{display:none}
+
+body:not(.pg) #yonetim{display:none!important}
+#yonetim.board{background:var(--bg2)}
 </style>
 </head>
 <body><div class="iosbar" aria-hidden="true"></div><script>
@@ -890,14 +893,13 @@ document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!/u
   </div>
  </div>
 </section>
-<div class="ykm" id="yonetim" role="dialog" aria-modal="true" aria-label="Yönetim Kurulu" data-lenis-prevent>
- <button class="ykx" type="button" aria-label="Kapat">✕</button>
- <div class="board"><div class="wrap">
+<section id="yonetim" class="board ykpage"><div class="wrap">
   <div class="sh"><div><div class="eb">Yönetim</div><h2>Yönetim Kurulu.</h2></div></div>
   <div class="bgrid"><figure class="bm lead1"><div class="bp"><span class="mono">MM</span><img src="https://cdn.masko.com.tr/img/manager/mehmet-mutlu-3.jpg" alt="Mehmet Mutlu" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><figcaption><b>Yönetim Kurulu Başkanı</b><h3>Mehmet Mutlu</h3></figcaption></figure><div class="bsub"><figure class="bm"><div class="bp"><span class="mono">ND</span><img src="https://cdn.masko.com.tr/img/manager/nihat-donmez-4.jpg" alt="Nihat Dönmez" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><figcaption><b>2. Başkan</b><h3>Nihat Dönmez</h3></figcaption></figure><figure class="bm"><div class="bp"><span class="mono">HY</span><img src="https://cdn.masko.com.tr/img/manager/haydar-yalcinkaya-5.jpg" alt="Haydar Yalçınkaya" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><figcaption><b>2. Başkan</b><h3>Haydar Yalçınkaya</h3></figcaption></figure><figure class="bm"><div class="bp"><span class="mono">EŞ</span><img src="https://cdn.masko.com.tr/img/manager/erhan-sahin-8.jpg" alt="Erhan Şahin" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><figcaption><b>Genel Sekreter</b><h3>Erhan Şahin</h3></figcaption></figure><figure class="bm"><div class="bp"><span class="mono">SA</span><img src="https://cdn.masko.com.tr/img/manager/semih-ahmetoglu-6.jpg" alt="Semih Ahmetoğlu" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><figcaption><b>Muhasip Üye</b><h3>Semih Ahmetoğlu</h3></figcaption></figure></div></div>
   <div class="dk"><span class="dkh">Denetim Kurulu</span><div><b>Serdar Yıldız</b><small>Denetim Kurulu Üyesi</small></div><div><b>Eren Erman</b><small>Denetim Kurulu Üyesi</small></div></div>
  </div>
-</div></div>
+</section>
+
 <section class="films dark" id="reklamlar">
  <div class="wrap">
   <div class="sh"><div><div class="eb">Reklam filmlerimiz</div><h2>Ekranlardan tanıdığınız MASKO.</h2></div><a class="tl" href="https://www.youtube.com/@masko" target="_blank" rel="noopener">YouTube kanalı →</a></div>
@@ -1738,7 +1740,7 @@ const d=document,$$=s=>[...d.querySelectorAll(s)];
 /* preloader */
 const pl=d.getElementById('pl');const hidePl=()=>pl&&pl.classList.add('go');setTimeout(hidePl,1700);
 /* section numbers */
-let n=0;$$('section:not(.hero):not(.stats):not(.mq) .eb').forEach(e=>{if(e.closest('.chat'))return;n++;e.insertAdjacentHTML('afterbegin',`<span class="no">${String(n).padStart(2,'0')}</span>`)});
+let n=0;$$('section:not(.hero):not(.stats):not(.mq):not(#yonetim) .eb').forEach(e=>{if(e.closest('.chat'))return;n++;e.insertAdjacentHTML('afterbegin',`<span class="no">${String(n).padStart(2,'0')}</span>`)});
 /* footer wordmark */
 const fb=d.querySelector('footer .b');if(fb)fb.insertAdjacentHTML('beforebegin','<div class="wm" aria-hidden="true">MASKO Mobilya Kenti</div>');
 /* hero counter */
@@ -1783,10 +1785,10 @@ d.head.appendChild(s);
 const open=()=>{const d=document.getElementById('drw');if(d&&d.classList.contains('open')){const x=document.getElementById('dx');x?x.click():d.classList.remove('open')}
  m.classList.add('on');m.scrollTop=0;document.documentElement.style.overflow='hidden';window.__lenis&&window.__lenis.stop();m.querySelectorAll('.rv,.rvi').forEach(e=>e.classList.add('in'));history.replaceState(null,'','#yonetim')};
 const close=()=>{m.classList.remove('on');document.documentElement.style.overflow='';window.__lenis&&window.__lenis.start();if(location.hash==='#yonetim')history.replaceState(null,'',location.pathname+location.search)};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href="#yonetim"]');if(a){e.preventDefault();e.stopPropagation();open()}},true);
-m.querySelector('.ykx').addEventListener('click',close);
+
+
 addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))close()});
-if(location.hash==='#yonetim')setTimeout(open,1800);
+
 })();
 </script><script>
 (function(){
@@ -1861,7 +1863,7 @@ run();setInterval(run,60000);
 })();
 </script><script>
 (function(){
-const P=['koleksiyonlar','reklamlar','mekanlar','hizmetler','firmalar','asistan','yasam','iletisim'];
+const P=['yonetim','koleksiyonlar','reklamlar','mekanlar','hizmetler','firmalar','asistan','yasam','iletisim'];
 const B=document.body,hdr=document.getElementById('hdr');
 const setH=()=>{if(hdr)document.documentElement.style.setProperty('--hh',hdr.offsetHeight+'px')};setH();addEventListener('resize',setH);
 P.forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const w=sec.querySelector('.wrap .in')||sec.querySelector('.wrap');if(w&&!w.querySelector('.pgback'))w.insertAdjacentHTML('afterbegin','<div class="pgnav"><a class="pgback" href="#top" data-home>Ana sayfa</a><button type="button" class="pgmenu" onclick="document.getElementById(\'drw\').classList.add(\'open\')"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg>Menü</button></div>')});
@@ -1878,7 +1880,7 @@ const home=(push)=>{if(!B.classList.contains('pg'))return top0();B.classList.rem
 window.__showPage=show;window.__home=home;
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);
  if(a.hasAttribute('data-home')||a.classList.contains('logo')){e.preventDefault();e.stopPropagation();home(true);return}
- if(h==='yonetim')return;
+ 
  const inMenu=a.closest('#drw,.nl,footer');
  if(P.includes(h)&&(inMenu||B.classList.contains('pg'))){e.preventDefault();e.stopPropagation();const d=document.getElementById('drw');d&&d.classList.remove('open');show(h,true)}},true);
 /* code that scrolls to a hidden section: open it as a page */
