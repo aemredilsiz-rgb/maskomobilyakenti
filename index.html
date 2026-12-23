@@ -1743,7 +1743,7 @@ pop.setAttribute('data-lenis-prevent','');
 })();
 </script><script>
 (function(){const R=document.getElementById('fxr');if(!R)return;
-const C=[['USD','Dolar'],['EUR','Euro'],['GBP','Sterlin'],['CHF','İsviçre Frangı'],['JPY','Japon Yeni'],['SAR','Suudi Riyali'],['AED','BAE Dirhemi'],['RUB','Rus Rublesi'],['CAD','Kanada Doları'],['GA','Gram Altın']];
+const C=[['USD','Dolar'],['EUR','Euro'],['GBP','Sterlin'],['CHF','İsviçre Frangı'],['JPY','Japon Yeni'],['SAR','Suudi Riyali'],['AED','BAE Dirhemi'],['RUB','Rus Rublesi'],['CAD','Kanada Doları']];
 const num=x=>parseFloat(String(x).replace(/\./g,'').replace(',','.').replace('%',''));
 const fmt=(v,d)=>v.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const tm=(u,ms=7000)=>Promise.race([fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),new Promise((_,r)=>setTimeout(r,ms))]);
