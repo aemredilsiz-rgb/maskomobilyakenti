@@ -813,6 +813,16 @@ header,header.solid{position:absolute!important;top:0;left:0;right:0}
 #sp{display:none}
 .iosbar{position:fixed;top:0;left:0;right:0;height:1px;background:#0B0A09;z-index:61;pointer-events:none}
 footer{padding-bottom:110px}
+
+/* menu pages: no header */
+body.pg #hdr{display:none!important}
+body.pg>section.pg-on{padding-top:calc(48px + env(safe-area-inset-top))!important}
+.pgnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+.pgnav .pgback{margin:0}
+.pgmenu{display:inline-flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);cursor:pointer;background:none;border:0;padding:0;transition:color .4s}
+.pgmenu:hover{color:var(--gold)}
+.pgmenu svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+body:not(.pg) .pgnav{display:none}
 </style>
 </head>
 <body><div class="iosbar" aria-hidden="true"></div><script>
@@ -1854,7 +1864,7 @@ run();setInterval(run,60000);
 const P=['koleksiyonlar','reklamlar','mekanlar','hizmetler','firmalar','asistan','yasam','iletisim'];
 const B=document.body,hdr=document.getElementById('hdr');
 const setH=()=>{if(hdr)document.documentElement.style.setProperty('--hh',hdr.offsetHeight+'px')};setH();addEventListener('resize',setH);
-P.forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const w=sec.querySelector('.wrap .in')||sec.querySelector('.wrap');if(w&&!w.querySelector('.pgback'))w.insertAdjacentHTML('afterbegin','<a class="pgback" href="#top" data-home>Ana sayfa</a>')});
+P.forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const w=sec.querySelector('.wrap .in')||sec.querySelector('.wrap');if(w&&!w.querySelector('.pgback'))w.insertAdjacentHTML('afterbegin','<div class="pgnav"><a class="pgback" href="#top" data-home>Ana sayfa</a><button type="button" class="pgmenu" onclick="document.getElementById(\'drw\').classList.add(\'open\')"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg>Menü</button></div>')});
 const top0=()=>{window.__lenis?window.__lenis.scrollTo(0,{immediate:true}):scrollTo(0,0)};
 let cur='';
 const show=(id,push)=>{const sec=document.getElementById(id);if(!sec)return;
