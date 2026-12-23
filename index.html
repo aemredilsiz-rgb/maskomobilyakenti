@@ -776,6 +776,8 @@ footer .wm{font-weight:200;letter-spacing:-.05em;font-size:clamp(44px,9.5vw,160p
 .hc .eb.hloc:hover{background:rgba(255,255,255,.18);border-color:var(--gold2)}
 .hc .wrap>div:first-child>.eb.hloc{animation-delay:1.5s}
 @media(max-width:640px){.hc .eb.hloc{margin-top:22px;font-size:10px;letter-spacing:.16em;padding:9px 16px 9px 12px}}
+
+.band .btn-out{color:#fff;border-color:rgba(255,255,255,.45)}.band .btn-out:after{background:#fff}.band .btn-out:hover{color:#141210;border-color:#fff}
 </style>
 </head>
 <body><script>
@@ -870,7 +872,7 @@ document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!/u
   <div class="eb">Hizmetler</div>
   <h2>Fikirden anahtar teslime.</h2>
   <p>İç mimarlık desteğinden özel ölçü üretime, ofis ve otel projelerinden Masko Exclusive Project'e; Masko'da mekânınızı baştan sona planlayın.</p>
-  <div class="tags" id="svt"><button type="button" data-s="ic">İÇ MİMARLIK</button><button type="button" data-s="ol">ÖZEL ÖLÇÜ</button><button type="button" data-s="at">ANAHTAR TESLİM</button><button type="button" data-s="ku">KURUMSAL</button><button type="button" data-s="mep">MEP</button><button type="button" data-s="360">360 MASKO</button></div><div class="svp" id="svp" hidden></div>
+  <div class="tags" id="svt"><button type="button" data-s="ic">İÇ MİMARLIK</button><button type="button" data-s="ol">ÖZEL ÖLÇÜ</button><button type="button" data-s="at">ANAHTAR TESLİM</button><button type="button" data-s="ku">KURUMSAL</button><button type="button" data-s="mep">MEP</button></div><div class="svp" id="svp" hidden></div>
   <div class="bb"><button class="btn btn-solid" onclick="ask('İç mimar desteği')">Asistana danışın</button><a class="btn btn-out" href="tel:4441675">444 1 675</a></div>
  </div></div>
 </section>
@@ -1750,8 +1752,7 @@ const SV={ic:['İç mimarlık','Masko\'daki iç mimarlık ofisleri ve firmaları
 ol:['Özel ölçü','Ustalığın ve özel ölçünün adresi: Masko\'daki üreticiler mobilyayı ölçünüze, kumaş ve renk tercihinize göre hazırlar.',[['Firmaları keşfedin',()=>showFirms({})],['444 1 675',()=>location.href='tel:4441675']]],
 at:['Anahtar teslim','Tasarımdan üretime, teslimattan kuruluma; evinizi ya da projenizi tek adreste baştan sona tamamlayın.',[['Asistana danışın',()=>ask('İç mimar desteği')],['444 1 675',()=>location.href='tel:4441675']]],
 ku:['Kurumsal','Ofis, otel ve cafe projeleri için makam takımından toplantı masasına, lobiden restorana ticari mekân çözümleri.',[['Ofis firmaları',()=>showFirms({g:'Ofis'})],['Otel & cafe firmaları',()=>showFirms({g:'Otel ve cafe'})]]],
-mep:['Masko Exclusive Project','Özel ve büyük ölçekli projeleriniz için Masko Exclusive Project hakkında ayrıntılı bilgiyi çağrı merkezimizden alabilirsiniz.',[['444 1 675',()=>location.href='tel:4441675']]],
-'360':['360 Masko','Masko\'yu ve hizmetlerini daha yakından tanımak için masko.com.tr\'yi ziyaret edin ya da çağrı merkezimizi arayın.',[['masko.com.tr',()=>window.open('https://www.masko.com.tr','_blank','noopener')],['444 1 675',()=>location.href='tel:4441675']]]};
+mep:['Masko Exclusive Project','Özel ve büyük ölçekli projeleriniz için Masko Exclusive Project hakkında ayrıntılı bilgiyi çağrı merkezimizden alabilirsiniz.',[['444 1 675',()=>location.href='tel:4441675']]]};
 const svt=$('#svt'),svp=$('#svp');
 if(svt){svt.onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const on=b.classList.contains('on');$$('#svt button').forEach(x=>x.classList.remove('on'));if(on){svp.hidden=true;return}b.classList.add('on');const d=SV[b.dataset.s];
  svp.innerHTML=`<h4>${d[0]}</h4><p>${d[1]}</p><div class="sa">${d[2].map((a,i)=>`<button type="button" data-a="${i}">${a[0]} →</button>`).join('')}</div>`;svp.hidden=false;svp.style.animation='none';void svp.offsetWidth;svp.style.animation='';
