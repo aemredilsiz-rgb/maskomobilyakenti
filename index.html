@@ -6,7 +6,7 @@
 <title>MASKO Mobilya Kenti</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F6F2EC;--bg2:#ECE5DA;--card:#FDFBF8;--line:#DCD3C5;--ink:#1B1917;--ink2:#4B453E;--muted:#7E766C;--bo:rgba(27,25,23,.3);--red:#F15B42;--green:#4A987E;--green-l:#72C2A5;--paper:#1A1917;--soft:#121110;--font:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -721,6 +721,54 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @keyframes fxs{to{transform:translateX(-50%)}}
 @media(max-width:640px){.fxt{margin-left:0;gap:10px}.fxlive{font-size:0;gap:0}.fxr{animation-duration:45s}.fxr span{padding:0 14px;font-size:9px;letter-spacing:.14em}.fxr b{font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){.fxr{animation:fxs 120s linear infinite!important}}
+
+/* ===== SANS ===== */
+:root{--serif:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;--font:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif}
+body{font-family:var(--font);font-weight:300}
+h1,h2,h3,h4,b,span,small,dd,dt,p,a,em,figcaption,button{font-style:normal!important}
+h2{font-size:clamp(28px,3.4vw,50px);font-weight:300;letter-spacing:-.02em;line-height:1.12}
+.band h2{font-size:clamp(30px,3.8vw,56px)}
+.lead,.band p{font-size:16px;line-height:1.8}
+.hc h1{font-size:clamp(40px,5.6vw,88px);font-weight:600;letter-spacing:-.03em;line-height:1.02}
+.hc .hsub{font-size:clamp(15px,1.3vw,19px);font-weight:300;letter-spacing:.01em}
+.hc .h1b{font-weight:500}
+.eb .no{font-size:11px;font-weight:500;letter-spacing:.1em}
+.hcount{font-size:12px}.hcount b{font-size:22px;font-weight:300}
+.htabs button small{font-size:11px;font-weight:500;letter-spacing:.12em}
+.sx b{font-size:clamp(42px,5vw,76px);font-weight:200;letter-spacing:-.04em}
+.ab .badge b{font-size:48px;font-weight:300;letter-spacing:-.03em}
+.ab .facts b{font-size:15px;font-weight:500;letter-spacing:.02em}
+.fv h3{font-size:21px;font-weight:400}.side .fv h3{font-size:16px}
+.ci .n{font-size:12px;font-weight:500;letter-spacing:.14em}
+.ci h3{font-size:24px;font-weight:400;letter-spacing:-.01em}
+.rm h3{font-size:22px;font-weight:400}
+.mq .row span{font-size:28px;font-weight:200;letter-spacing:-.01em}
+.fc h3{font-size:17px;font-weight:500}
+.step b{font-size:40px;font-weight:200}
+.step h3{font-size:19px;font-weight:500}
+.lc h3{font-size:20px;font-weight:500}
+.cg dd{font-size:19px;font-weight:300;line-height:1.5}
+.chat-h b{font-size:16px;font-weight:600}
+.bm h3{font-size:18px;font-weight:500}.bm.lead1 h3{font-size:22px}
+.dk div b{font-size:17px;font-weight:500}
+.svp h4{font-size:19px;font-weight:500}
+footer .wm{font-weight:200;letter-spacing:-.05em;font-size:clamp(44px,9.5vw,160px)}
+#pl small{font-weight:400}
+/* drawer menu */
+.drw nav{gap:0}
+.drw nav a{font-family:var(--font);font-size:16px;font-weight:400;letter-spacing:.04em;padding:15px 0!important;line-height:1.3}
+.drw nav a:hover{padding-left:8px!important}
+@media(max-width:640px){
+ .hc h1{font-size:clamp(34px,10.2vw,46px)}
+ h2{font-size:clamp(26px,7.6vw,36px)}
+ .sx b{font-size:clamp(38px,11vw,52px)}
+ .ci h3{font-size:20px}.rm h3{font-size:16px}
+ .mq .row span{font-size:21px}
+ .cg dd{font-size:17px}
+ .drw nav a{font-size:15px;padding:13px 0!important}
+}
+
+.fab .lb{opacity:0;transform:translate(8px,-50%);transition:opacity .4s,transform .5s var(--ease)}.fab:hover .lb{opacity:1;transform:translate(0,-50%)}
 </style>
 </head>
 <body><script>
