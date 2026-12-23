@@ -815,8 +815,8 @@ header,header.solid{position:absolute!important;top:0;left:0;right:0}
 footer{padding-bottom:110px}
 
 /* menu pages: no header */
-body.pg #hdr{display:none!important}
-body.pg>section.pg-on{padding-top:calc(48px + env(safe-area-inset-top))!important}
+body.pg>section.pg-on{padding-top:calc(var(--hh,110px) + 48px)!important}
+.pgmenu{display:none!important}
 .pgnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
 .pgnav .pgback{margin:0}
 .pgmenu{display:inline-flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);cursor:pointer;background:none;border:0;padding:0;transition:color .4s}
