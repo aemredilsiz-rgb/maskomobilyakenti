@@ -829,6 +829,13 @@ body:not(.pg) #yonetim{display:none!important}
 
 footer{padding-bottom:70px!important}footer .t{border-bottom:0!important;padding-bottom:0!important;margin-bottom:0!important}
 @media(max-width:640px){footer{padding-bottom:110px!important}}
+
+/* audit fixes */
+.dark .sx span,.stats .sx span{color:rgba(238,232,222,.62)}
+.dark .step p{color:rgba(238,232,222,.66)}
+.lc li span{color:#6f675c}
+.wt{color:#7a7166!important}
+body:not(.pg) #fl .fc:nth-child(n+7){display:none}
 </style>
 </head>
 <body><script>
@@ -1889,6 +1896,12 @@ const si=Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView=function(o){if(B.classList.contains('pg')){const sec=this.closest('body>section');if(sec&&!sec.classList.contains('pg-on')){if(sec.id&&P.includes(sec.id)){show(sec.id,true);if(this!==sec)return si.call(this,o);return}home(true)}}return si.call(this,o)};
 addEventListener('popstate',()=>{const h=location.hash.slice(1);if(P.includes(h))show(h,false);else home(false)});
 const h0=location.hash.slice(1);if(P.includes(h0))setTimeout(()=>show(h0,false),50);
+})();
+</script><script>
+(function(){const fm=document.getElementById('fm'),B=document.body;if(!fm)return;
+const lab=()=>{fm.textContent=B.classList.contains('pg')?'Daha fazla göster':'Tüm firmaları gör'};lab();
+new MutationObserver(lab).observe(B,{attributes:true,attributeFilter:['class']});
+fm.addEventListener('click',e=>{if(!B.classList.contains('pg')&&window.__showPage){e.preventDefault();e.stopImmediatePropagation();window.__showPage('firmalar',true)}},true);
 })();
 </script></body>
 </html>
