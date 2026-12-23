@@ -795,6 +795,18 @@ header:not(.solid){background:linear-gradient(180deg,rgba(14,13,12,.85),rgba(14,
 @-webkit-keyframes fxs{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(-50%,0,0)}}
 @keyframes fxs{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media(max-width:640px){.fxr{-webkit-animation-duration:45s;animation-duration:45s}}
+
+/* solid header (iOS status-bar tint) */
+header,header.solid,header:not(.solid){background:#0B0A09!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:1px solid rgba(179,146,97,.18)}
+/* page mode */
+body.pg>section{display:none!important}
+body.pg>section.pg-on{display:block!important;padding-top:calc(var(--hh,110px) + 56px);min-height:100vh}
+body.pg>section.band.pg-on{display:flex!important}
+.pgback{display:inline-flex;align-items:center;gap:10px;margin-bottom:34px;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);transition:color .4s}
+.pgback:hover{color:var(--gold)}
+.pgback:before{content:"←";font-size:14px;letter-spacing:0}
+body:not(.pg) .pgback{display:none}
+.drw nav a.cur{color:var(--gold2)}
 </style>
 </head>
 <body><script>
@@ -1830,6 +1842,34 @@ const src=[
  ()=>tm('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/try.json').then(d=>{const o={};C.forEach(([k])=>{const r=d.try[k.toLowerCase()];if(r)o[k]={v:1/r}});return o})];
 const run=async()=>{for(const f of src){try{const o=await f();if(o.USD&&o.USD.v>1){draw(o);return}}catch(e){}}};
 run();setInterval(run,60000);
+})();
+</script><script>
+(function(){
+const P=['koleksiyonlar','reklamlar','mekanlar','hizmetler','firmalar','asistan','yasam','iletisim'];
+const B=document.body,hdr=document.getElementById('hdr');
+const setH=()=>{if(hdr)document.documentElement.style.setProperty('--hh',hdr.offsetHeight+'px')};setH();addEventListener('resize',setH);
+P.forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const w=sec.querySelector('.wrap .in')||sec.querySelector('.wrap');if(w&&!w.querySelector('.pgback'))w.insertAdjacentHTML('afterbegin','<a class="pgback" href="#top" data-home>Ana sayfa</a>')});
+const top0=()=>{window.__lenis?window.__lenis.scrollTo(0,{immediate:true}):scrollTo(0,0)};
+let cur='';
+const show=(id,push)=>{const sec=document.getElementById(id);if(!sec)return;
+ document.querySelectorAll('body>section.pg-on').forEach(x=>x.classList.remove('pg-on'));
+ sec.classList.add('pg-on');B.classList.add('pg');cur=id;hdr&&hdr.classList.add('solid');
+ sec.querySelectorAll('.rv,.rvi').forEach(e=>e.classList.add('in'));
+ document.querySelectorAll('#drw nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));
+ if(push)history.pushState({pg:id},'','#'+id);top0()};
+const home=(push)=>{if(!B.classList.contains('pg'))return top0();B.classList.remove('pg');cur='';document.querySelectorAll('body>section.pg-on').forEach(x=>x.classList.remove('pg-on'));
+ document.querySelectorAll('#drw nav a').forEach(a=>a.classList.remove('cur'));if(push)history.pushState({},'',location.pathname+location.search);top0()};
+window.__showPage=show;window.__home=home;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);
+ if(a.hasAttribute('data-home')||a.classList.contains('logo')){e.preventDefault();e.stopPropagation();home(true);return}
+ if(h==='yonetim')return;
+ const inMenu=a.closest('#drw,.nl,footer');
+ if(P.includes(h)&&(inMenu||B.classList.contains('pg'))){e.preventDefault();e.stopPropagation();const d=document.getElementById('drw');d&&d.classList.remove('open');show(h,true)}},true);
+/* code that scrolls to a hidden section: open it as a page */
+const si=Element.prototype.scrollIntoView;
+Element.prototype.scrollIntoView=function(o){if(B.classList.contains('pg')){const sec=this.closest('body>section');if(sec&&!sec.classList.contains('pg-on')){if(sec.id&&P.includes(sec.id)){show(sec.id,true);if(this!==sec)return si.call(this,o);return}home(true)}}return si.call(this,o)};
+addEventListener('popstate',()=>{const h=location.hash.slice(1);if(P.includes(h))show(h,false);else home(false)});
+const h0=location.hash.slice(1);if(P.includes(h0))setTimeout(()=>show(h0,false),50);
 })();
 </script></body>
 </html>
