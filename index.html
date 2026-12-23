@@ -826,9 +826,12 @@ body:not(.pg) .pgnav{display:none}
 
 body:not(.pg) #yonetim{display:none!important}
 #yonetim.board{background:var(--bg2)}
+
+footer{padding-bottom:70px!important}footer .t{border-bottom:0!important;padding-bottom:0!important;margin-bottom:0!important}
+@media(max-width:640px){footer{padding-bottom:110px!important}}
 </style>
 </head>
-<body><div class="iosbar" aria-hidden="true"></div><script>
+<body><script>
 (function(){const F=['1618221195710-dd6b41faaea6','1600210491892-03d54c0aaf87','1616594039964-ae9021a400a0','1598928506311-c55ded91a20c'];
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!/unsplash/.test(i.src))return;const n=+(i.dataset.fb||0);if(n>=F.length)return;i.dataset.fb=n+1;i.src='https://images.unsplash.com/photo-'+F[(n+(i.alt||'').length)%F.length]+'?auto=format&fit=crop&w=1800&q=82'},true)})();
 </script>
@@ -993,7 +996,7 @@ document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!/u
    <div><dt>Ziyaret saatleri</dt><dd><a href="#yasam">Her gün<br>08:00–20:00</a></dd></div>
    <div><dt>Ulaşım</dt><dd><a href="https://www.google.com/maps/dir/?api=1&destination=Masko+Mobilya+Kenti&travelmode=transit" target="_blank" rel="noopener">M9 Ataköy–Olimpiyat<br>Masko durağı</a></dd></div>
   </dl>
-  <div class="cbb"><a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&query=Masko+Mobilya+Kenti" target="_blank" rel="noopener">Yol tarifi al</a><a class="btn btn-out" href="https://instagram.com/maskomobilyakenti" target="_blank" rel="noopener">Instagram</a><a class="btn btn-out" href="https://www.masko.com.tr" target="_blank" rel="noopener">masko.com.tr</a></div>
+  <div class="cbb"><a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&query=Masko+Mobilya+Kenti" target="_blank" rel="noopener">Yol tarifi al</a><a class="btn btn-out" href="https://instagram.com/maskomobilyakenti" target="_blank" rel="noopener">Instagram</a></div>
  </div>
 </section>
 
@@ -1005,7 +1008,6 @@ document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!/u
    <div><h5>Masko</h5><ul><li><a href="#yonetim">Yönetim Kurulu</a></li><li><a href="#hizmetler">Hizmetler</a></li><li><a href="#asistan">Masko Asistanı</a></li><li><a href="#yasam">Masko'da yaşam</a></li></ul></div>
    <div><h5>İletişim</h5><ul><li><a href="tel:4441675">444 1 675</a></li><li><a href="tel:+902126750011">0212 675 00 11</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Masko+Mobilya+Kenti" target="_blank" rel="noopener">İkitelli, Başakşehir</a></li></ul></div>
   </div>
-  <div class="b"><span>© MASKO Mobilya Kenti</span><span>Görseller temsilidir.</span></div>
  </div>
 </footer>
 
@@ -1742,7 +1744,7 @@ const pl=d.getElementById('pl');const hidePl=()=>pl&&pl.classList.add('go');setT
 /* section numbers */
 let n=0;$$('section:not(.hero):not(.stats):not(.mq):not(#yonetim) .eb').forEach(e=>{if(e.closest('.chat'))return;n++;e.insertAdjacentHTML('afterbegin',`<span class="no">${String(n).padStart(2,'0')}</span>`)});
 /* footer wordmark */
-const fb=d.querySelector('footer .b');if(fb)fb.insertAdjacentHTML('beforebegin','<div class="wm" aria-hidden="true">MASKO Mobilya Kenti</div>');
+const fb=d.querySelector('footer .b');
 /* hero counter */
 const hero=d.querySelector('.hero'),hs=d.getElementById('hs');
 if(hero&&hs){const tot=hs.children.length;hero.insertAdjacentHTML('beforeend',`<div class="hcount"><b>01</b><i></i><span>${String(tot).padStart(2,'0')}</span></div>`);
@@ -1816,7 +1818,6 @@ const tip=el=>{if(el.dataset.tip)return;let t=T[el.id];const h=el.getAttribute('
  if(!t&&h.startsWith('tel:'))t='Hemen arayın: '+h.slice(4).replace('+90','0');
  if(!t&&/maps/.test(h))t='Google Haritalar\'da yol tarifi';
  if(!t&&/instagram/.test(h))t='MASKO Instagram hesabı';
- if(!t&&/masko\.com\.tr/.test(h))t='Resmi site: masko.com.tr';
  if(!t&&/youtube/.test(h))t='MASKO YouTube kanalı';
  if(!t&&el.classList.contains('logo'))t='Sayfanın başına döner';
  if(!t&&el.classList.contains('ai-b'))t='Masko Asistanı\'nı açar';
