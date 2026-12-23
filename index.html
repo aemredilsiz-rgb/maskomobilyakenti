@@ -852,7 +852,7 @@ document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!/u
 <div class="drw dark" id="drw">
  <nav>
   <button class="x" id="dx" aria-label="Kapat">✕</button>
-  <a href="#koleksiyonlar">Koleksiyonlar</a><a href="#yonetim">Yönetim Kurulu</a><a href="#reklamlar">Reklam filmleri</a><a href="#mekanlar">Mekâna göre</a><a href="#hizmetler">Hizmetler</a><a href="#firmalar">Firma rehberi</a><a href="#asistan">Masko Asistanı</a><a href="#yasam">Masko'da yaşam</a><a href="#iletisim">İletişim</a>
+  <a href="#top" data-home>Ana sayfa</a><a href="#koleksiyonlar">Koleksiyonlar</a><a href="#yonetim">Yönetim Kurulu</a><a href="#reklamlar">Reklam filmleri</a><a href="#mekanlar">Mekâna göre</a><a href="#hizmetler">Hizmetler</a><a href="#firmalar">Firma rehberi</a><a href="#asistan">Masko Asistanı</a><a href="#yasam">Masko'da yaşam</a><a href="#iletisim">İletişim</a>
   <div class="ct">444 1 675 · 0212 675 00 11<br>Her gün 08:00–20:00<br>İkitelli, Başakşehir / İstanbul</div>
  </nav>
 </div>
@@ -1876,10 +1876,10 @@ const show=(id,push)=>{const sec=document.getElementById(id);if(!sec)return;
  document.querySelectorAll('#drw nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));
  if(push)history.pushState({pg:id},'','#'+id);top0()};
 const home=(push)=>{if(!B.classList.contains('pg'))return top0();B.classList.remove('pg');cur='';document.querySelectorAll('body>section.pg-on').forEach(x=>x.classList.remove('pg-on'));
- document.querySelectorAll('#drw nav a').forEach(a=>a.classList.remove('cur'));if(push)history.pushState({},'',location.pathname+location.search);top0()};
+ document.querySelectorAll('#drw nav a').forEach(a=>a.classList.toggle('cur',a.hasAttribute('data-home')));if(push)history.pushState({},'',location.pathname+location.search);top0()};
 window.__showPage=show;window.__home=home;
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);
- if(a.hasAttribute('data-home')||a.classList.contains('logo')){e.preventDefault();e.stopPropagation();home(true);return}
+ if(a.hasAttribute('data-home')||a.classList.contains('logo')){e.preventDefault();e.stopPropagation();const d=document.getElementById('drw');d&&d.classList.remove('open');home(true);return}
  
  const inMenu=a.closest('#drw,.nl,footer');
  if(P.includes(h)&&(inMenu||B.classList.contains('pg'))){e.preventDefault();e.stopPropagation();const d=document.getElementById('drw');d&&d.classList.remove('open');show(h,true)}},true);
